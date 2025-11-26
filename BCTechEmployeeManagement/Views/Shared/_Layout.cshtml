@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BCTECH Employee</title>
+
+    @* === CSS === *@
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/BCTechEmployeeManagement.styles.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg border-bottom shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-white" asp-controller="Employee" asp-action="Index">
+                <img src="~/img/logo.png" asp-append-version="true" alt="BCTECH" style="height:52px; width:auto;" />
+                <span class="visually-hidden">BCTECH Employee</span>
+            </a>
+        </div>
+    </nav>
+    <main class="container my-4 flex-grow-1">
+        @RenderBody()
+    </main>
+    <footer class="bg-white border-top py-3 mt-auto">
+        <div class="container text-center small text-muted">
+            &copy; @DateTime.Now.Year - BCTECH Sample Employee Management System | emmanuelmonzales.it@gmail.com
+        </div>
+    </footer>
+
+    @* === SCRIPTS === *@
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

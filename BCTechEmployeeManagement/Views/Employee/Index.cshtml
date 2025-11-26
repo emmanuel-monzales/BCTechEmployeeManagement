@@ -1,0 +1,136 @@
+﻿@model BCTechEmployeeManagement.Models.ViewModels.EmployeeViewModel
+@{
+    ViewData["Title"] = "Employees";
+}
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css" />
+    <link rel="stylesheet" href="~/css/employee.css" />
+}
+
+@if (ViewData["DbError"] != null)
+{
+    <div class="alert alert-warning" role="alert">
+        <strong>Ooops!</strong> @ViewData["DbError"]
+    </div>
+}
+
+<div class="mb-3">
+    <div class="card panel-card">
+        <div class="card-body">
+            <div class="controls-nowrap">
+                <div class="input-group control-search">
+                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+                    <input id="search-box" type="search" class="form-control border-start-0" placeholder="Search by Name or ID..." />
+                </div>
+
+                <div>
+                    <select id="filter-position" class="form-select form-select-sm control-filter" asp-items="Model.PositionList" aria-label="Filter by position">
+                        <option value="">All positions</option>
+                    </select>
+                </div>
+
+                <div class="ms-auto control-action">
+                    <button id="btn-add-employee" class="btn btn-primary btn-sm">
+                        <i class="bi bi-person-plus"></i> Add Employee
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- rest of view unchanged -->
+<div class="card panel-card">
+    <div class="card-body table-container">
+        <div class="table-responsive">
+            <table id="employee-table" class="table table-striped align-middle mb-0" style="width:100%">
+                <thead class="table-light">
+                    <tr>
+                        <th></th>
+                        <th style="width:80px">ID</th>
+                        <th>Name</th>
+                        <th>Position</th>
+                        <th style="width:90px" aria-label="Delete"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model?.Employees != null)
+                    {
+                        foreach (var e in Model.Employees)
+                        {
+                            <tr>
+                                <td></td>
+                                <td>@e.Id</td>
+                                <td><a href="#" class="view-link" data-id="@e.Id">@($"{e.FirstName} {e.LastName}")</a></td>
+                                <td>@(e.Position ?? "")</td>
+                                <td>
+                                    <button class="btn btn-sm btn-danger btn-delete" data-id="@e.Id" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal unchanged -->
+<div class="modal fade" id="employeeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <form id="employee-form" class="needs-validation" novalidate>
+                <div class="modal-header employee-modal-header">
+                    <h5 class="modal-title" id="employeeModalLabel">Add / View Employee</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="employee-id" />
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="employee-firstname">First Name</label>
+                            <input id="employee-firstname" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="employee-lastname">Last Name</label>
+                            <input id="employee-lastname" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="employee-email">Email</label>
+                            <input id="employee-email" class="form-control" type="email" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="employee-position">Position</label>
+                            <input id="employee-position" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="employee-datehired">Date Hired</label>
+                            <input id="employee-datehired" class="form-control" type="date" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="employee-salary">Salary</label>
+                            <input id="employee-salary" class="form-control" type="text" inputmode="decimal" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success"><i class="bi bi-save"></i> Save</button>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
+    <script src="~/js/employee.js"></script>
+}
